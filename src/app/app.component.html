@@ -1,0 +1,46 @@
+<div class="container">
+  <div class="card">
+    <h1>Réservation Coaching Boxe</h1>
+    <p class="coach">Avec l'entraîneur Kamal 🥊</p>
+
+    <form (ngSubmit)="envoyer()">
+
+      <label>Lieu</label>
+      <select [(ngModel)]="form.lieu" name="lieu" required>
+        <option value="">Choisir</option>
+        <option value="Parc Montsouris">Parc Montsouris</option>
+        <option value="Salle">Salle</option>
+      </select>
+
+      <div *ngIf="form.lieu === 'Parc Montsouris'">
+        <label>Type d'entraînement</label>
+        <select [(ngModel)]="form.typeSeance" name="typeSeance" required>
+          <option value="">Choisir</option>
+          <option value="Binôme">Binôme</option>
+          <option value="Solo">Solo</option>
+        </select>
+      </div>
+
+      <label>Date</label>
+      <input type="date" [(ngModel)]="form.date" name="date" required>
+
+      <label>Heure</label>
+      <input type="time" [(ngModel)]="form.heure" name="heure" required>
+
+      <label>Nom</label>
+      <input type="text" [(ngModel)]="form.nom" name="nom" required>
+
+      <label>Prénom</label>
+      <input type="text" [(ngModel)]="form.prenom" name="prenom" required>
+
+      <label>Email</label>
+      <input type="email" [(ngModel)]="form.email" name="email" required>
+
+      <label>Instagram (optionnel)</label>
+      <input type="text" [(ngModel)]="form.instagram" name="instagram">
+
+      <button type="submit">Valider la réservation</button>
+
+    </form>
+  </div>
+</div>
