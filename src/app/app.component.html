@@ -3,44 +3,95 @@
     <h1>Réservation Coaching Boxe</h1>
     <p class="coach">Avec l'entraîneur Kamal 🥊</p>
 
-    <form (ngSubmit)="envoyer()">
+    <!-- Formulaire avec référence locale #f="ngForm" pour la validation -->
+    <form #f="ngForm" (ngSubmit)="envoyer()" novalidate>
 
-      <label>Lieu</label>
-      <select [(ngModel)]="form.lieu" name="lieu" required>
+      <label>Lieu <span class="required">*</span></label>
+      <select [(ngModel)]="form.lieu" name="lieu" required #lieu="ngModel">
         <option value="">Choisir</option>
         <option value="Parc Montsouris">Parc Montsouris</option>
         <option value="Salle">Salle</option>
       </select>
+      <div class="error" *ngIf="lieu.invalid && lieu.touched">Veuillez choisir un lieu.</div>
 
       <div *ngIf="form.lieu === 'Parc Montsouris'">
-        <label>Type d'entraînement</label>
-        <select [(ngModel)]="form.typeSeance" name="typeSeance" required>
+        <label>Type d'entraînement <span class="required">*</span></label>
+        <select [(ngModel)]="form.typeSeance" name="typeSeance" required #typeSeance="ngModel">
           <option value="">Choisir</option>
           <option value="Binôme">Binôme</option>
           <option value="Solo">Solo</option>
         </select>
+        <div class="error" *ngIf="typeSeance.invalid && typeSeance.touched">Veuillez choisir un type de séance.</div>
+      </div>
+
+      <div *ngIf="form.typeSeance === 'Binôme'">
+        <label>Choix du binôme <span class="required">*</span></label>
+        <select [(ngModel)]="form.binomeOption" name="binomeOption" required #binomeOption="ngModel">
+          <option value="">Choisir</option>
+          <option value="Déjà un binôme">J'ai déjà un binôme</option>
+          <option value="Trouver un binôme">Je voudrais que vous me trouviez un binôme</option>
+        </select>
+        <div class="error" *ngIf="binomeOption.invalid && binomeOption.touched">Veuillez choisir une option.</div>
       </div>
 
       <label>Date</label>
-      <input type="date" [(ngModel)]="form.date" name="date" required>
+      <input type="date" [(ngModel)]="form.date" name="date" #date="ngModel">
 
       <label>Heure</label>
-      <input type="time" [(ngModel)]="form.heure" name="heure" required>
+      <input type="time" [(ngModel)]="form.heure" name="heure" #heure="ngModel">
 
-      <label>Nom</label>
-      <input type="text" [(ngModel)]="form.nom" name="nom" required>
+      <label>Nom <span class="required">*</span></label>
+      <input type="text" [(ngModel)]="form.nom" name="nom" required #nom="ngModel">
+      <div class="error" *ngIf="nom.invalid && nom.touched">Veuillez entrer votre nom.</div>
 
-      <label>Prénom</label>
-      <input type="text" [(ngModel)]="form.prenom" name="prenom" required>
+      <label>Prénom <span class="required">*</span></label>
+      <input type="text" [(ngModel)]="form.prenom" name="prenom" required #prenom="ngModel">
+      <div class="error" *ngIf="prenom.invalid && prenom.touched">Veuillez entrer votre prénom.</div>
 
-      <label>Email</label>
-      <input type="email" [(ngModel)]="form.email" name="email" required>
+      <label>Email <span class="required">*</span></label>
+      <input type="email" [(ngModel)]="form.email" name="email" required #email="ngModel">
+      <div class="error" *ngIf="email.invalid && email.touched">Veuillez entrer un email valide.</div>
 
-      <label>Instagram (optionnel)</label>
+      <label>Instagram</label>
       <input type="text" [(ngModel)]="form.instagram" name="instagram">
 
-      <button type="submit">Valider la réservation</button>
+      <label>Première séance ? <span class="required">*</span></label>
+      <select [(ngModel)]="form.premiereSeance" name="premiereSeance" required #premiereSeance="ngModel">
+        <option value="">Choisir</option>
+        <option value="Oui">Oui</option>
+        <option value="Non">Non</option>
+      </select>
+      <div class="error" *ngIf="premiereSeance.invalid && premiereSeance.touched">Veuillez choisir une option.</div>
 
+      <div *ngIf="form.premiereSeance === 'Oui'">
+        <h3>Questionnaire médical</h3>
+
+        <label>1. Avez-vous des problèmes cardiaques ? <span class="required">*</span></label>
+        <select [(ngModel)]="form.q1" name="q1" required #q1="ngModel">
+          <option value="">Choisir</option>
+          <option value="Oui">Oui</option>
+          <option value="Non">Non</option>
+        </select>
+        <div class="error" *ngIf="q1.invalid && q1.touched">Ce champ est obligatoire.</div>
+
+        <label>2. Avez-vous des problèmes articulaires ou musculaires ? <span class="required">*</span></label>
+        <select [(ngModel)]="form.q2" name="q2" required #q2="ngModel">
+          <option value="">Choisir</option>
+          <option value="Oui">Oui</option>
+          <option value="Non">Non</option>
+        </select>
+        <div class="error" *ngIf="q2.invalid && q2.touched">Ce champ est obligatoire.</div>
+
+        <label>3. Avez-vous des contre-indications médicales à la boxe ? <span class="required">*</span></label>
+        <select [(ngModel)]="form.q3" name="q3" required #q3="ngModel">
+          <option value="">Choisir</option>
+          <option value="Oui">Oui</option>
+          <option value="Non">Non</option>
+        </select>
+        <div class="error" *ngIf="q3.invalid && q3.touched">Ce champ est obligatoire.</div>
+      </div>
+
+      <button type="submit" [disabled]="f.invalid">Valider la réservation</button>
     </form>
   </div>
 </div>
