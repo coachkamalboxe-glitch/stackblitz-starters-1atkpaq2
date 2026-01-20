@@ -15,6 +15,11 @@ export class AppComponent {
   form = {
     lieu: '',
     typeSeance: '',
+    binomeOption: '',
+    premiereSeance: '',
+    q1: '',
+    q2: '',
+    q3: '',
     date: '',
     heure: '',
     nom: '',
@@ -22,7 +27,7 @@ export class AppComponent {
     email: '',
     instagram: ''
   };
-
+  
   envoyer() {
     emailjs.send(
       'service_kamal_boxe',
@@ -30,6 +35,11 @@ export class AppComponent {
       {
         ...this.form,
         typeSeance: this.form.typeSeance || 'Non applicable',
+        binomeOption: this.form.binomeOption || 'Non applicable',
+        premiereSeance: this.form.premiereSeance ? 'Oui' : 'Non',
+        q1: this.form.q1 || 'Non renseigné',
+        q2: this.form.q2 || 'Non renseigné',
+        q3: this.form.q3 || 'Non renseigné',
         instagram: this.form.instagram || 'Non renseigné'
       },
       'BP_cLIFwELnVel0v_'
@@ -39,5 +49,5 @@ export class AppComponent {
       console.error(err);
       alert('Erreur lors de l’envoi');
     });
-  }
+  }  
 }

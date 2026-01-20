@@ -55,3 +55,25 @@ button {
 button:hover {
   background: #d32f2f;
 }
+
+.checkbox-container label {
+  display: flex;
+  align-items: center; /* Aligne la checkbox et le texte verticalement */
+  gap: 3px; /* Espace entre la checkbox et le texte */
+  font-weight: bold; /* si tu veux garder le style du texte */
+}
+
+.required {
+  color: red;
+}
+
+.error {
+  color: rgb(0, 255, 47);
+  font-size: 0.9em;
+  margin-bottom: 10px;
+}
+
+input.ng-invalid.ng-touched,
+select.ng-invalid.ng-touched {
+  border: 1px solid red;
+}
