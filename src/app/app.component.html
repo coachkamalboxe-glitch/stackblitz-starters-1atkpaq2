@@ -37,59 +37,12 @@
       <label>Date</label>
       <input type="date" [(ngModel)]="form.date" name="date" #date="ngModel">
 
-      <label>Heure</label>
-      <input type="time" [(ngModel)]="form.heure" name="heure" #heure="ngModel">
-
-      <label>Nom <span class="required">*</span></label>
-      <input type="text" [(ngModel)]="form.nom" name="nom" required #nom="ngModel">
-      <div class="error" *ngIf="nom.invalid && nom.touched">Veuillez entrer votre nom.</div>
-
-      <label>Prénom <span class="required">*</span></label>
-      <input type="text" [(ngModel)]="form.prenom" name="prenom" required #prenom="ngModel">
-      <div class="error" *ngIf="prenom.invalid && prenom.touched">Veuillez entrer votre prénom.</div>
-
       <label>Email <span class="required">*</span></label>
       <input type="email" [(ngModel)]="form.email" name="email" required #email="ngModel">
       <div class="error" *ngIf="email.invalid && email.touched">Veuillez entrer un email valide.</div>
 
       <label>Instagram</label>
       <input type="text" [(ngModel)]="form.instagram" name="instagram">
-
-      <label>Première séance ? <span class="required">*</span></label>
-      <select [(ngModel)]="form.premiereSeance" name="premiereSeance" required #premiereSeance="ngModel">
-        <option value="">Choisir</option>
-        <option value="Oui">Oui</option>
-        <option value="Non">Non</option>
-      </select>
-      <div class="error" *ngIf="premiereSeance.invalid && premiereSeance.touched">Veuillez choisir une option.</div>
-
-      <div *ngIf="form.premiereSeance === 'Oui'">
-        <h3>Questionnaire médical</h3>
-
-        <label>1. Avez-vous des problèmes cardiaques ? <span class="required">*</span></label>
-        <select [(ngModel)]="form.q1" name="q1" required #q1="ngModel">
-          <option value="">Choisir</option>
-          <option value="Oui">Oui</option>
-          <option value="Non">Non</option>
-        </select>
-        <div class="error" *ngIf="q1.invalid && q1.touched">Ce champ est obligatoire.</div>
-
-        <label>2. Avez-vous des problèmes articulaires ou musculaires ? <span class="required">*</span></label>
-        <select [(ngModel)]="form.q2" name="q2" required #q2="ngModel">
-          <option value="">Choisir</option>
-          <option value="Oui">Oui</option>
-          <option value="Non">Non</option>
-        </select>
-        <div class="error" *ngIf="q2.invalid && q2.touched">Ce champ est obligatoire.</div>
-
-        <label>3. Avez-vous des contre-indications médicales à la boxe ? <span class="required">*</span></label>
-        <select [(ngModel)]="form.q3" name="q3" required #q3="ngModel">
-          <option value="">Choisir</option>
-          <option value="Oui">Oui</option>
-          <option value="Non">Non</option>
-        </select>
-        <div class="error" *ngIf="q3.invalid && q3.touched">Ce champ est obligatoire.</div>
-      </div>
 
       <button type="submit" [disabled]="f.invalid">Valider la réservation</button>
     </form>
